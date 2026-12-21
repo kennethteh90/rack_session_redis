@@ -31,7 +31,7 @@ module RackSessionRedis
     end
 
     def pool
-      @pool ||= ConnectionPool.new(pool_options) { store } if pooled?
+      @pool ||= build_pool if pooled?
     end
 
     def store
@@ -43,6 +43,13 @@ module RackSessionRedis
         size: @options[:pool_size],
         timeout: @options[:pool_timeout]
       }.compact.to_h
+    end
+
+    def build_pool
+      # connection_pool 3 takes keyword arguments; 2.x takes a positional hash.
+      ConnectionPool.new(**pool_options) { store }
+    rescue ArgumentError
+      ConnectionPool.new(pool_options) { store }
     end
   end
 end

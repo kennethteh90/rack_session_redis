@@ -28,7 +28,7 @@ Gem::Specification.new do |spec|
   spec.executables = spec.files.grep(%r{\Aexe/}) { |f| File.basename(f) }
   spec.require_paths = ['lib']
 
-  spec.add_runtime_dependency 'connection_pool'
+  spec.add_runtime_dependency 'connection_pool', '>= 2.2', '< 4'
   spec.add_runtime_dependency 'rack-session', '>= 0.2.0'
   spec.add_runtime_dependency 'redis', '>= 4.0'
 

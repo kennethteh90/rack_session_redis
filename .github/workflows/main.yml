@@ -19,19 +19,19 @@ jobs:
           - '5'
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Set up Ruby
       uses: ruby/setup-ruby@v1
       with:
         ruby-version: ${{ matrix.ruby }}
         bundler-cache: true
     - name: Start Redis on 6379
-      uses: supercharge/redis-github-action@1.4.0
+      uses: supercharge/redis-github-action@1.8.1
       with:
         redis-version: ${{ matrix.redis-version }}
         redis-container-name: redis-server-1
     - name: Start Redis on 6380
-      uses: supercharge/redis-github-action@1.4.0
+      uses: supercharge/redis-github-action@1.8.1
       with:
         redis-version: ${{ matrix.redis-version }}
         redis-container-name: redis-server-2
