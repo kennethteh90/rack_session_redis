@@ -1,9 +1,8 @@
 # frozen_string_literal: true
 
 RSpec.describe Rack::Session::Redis do
-  # rubocop:disable RSpec/VerifiedDoubles
+  # rubocop:disable-next RSpec/VerifiedDoubles
   let(:app) { double('app') }
-  # rubocop:enable RSpec/VerifiedDoubles
   let(:middleware) { described_class.new(app, {}) }
 
   describe '#find_session' do
