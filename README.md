@@ -1,35 +1,37 @@
-> **Maintained lightly** for historical Medium/blog links. Active portfolio: [kennethteh90.github.io](https://github.com/kennethteh90/kennethteh90.github.io).
+# Rack Session Redis
 
-# RackSessionRedis
+Rack session middleware backed by Redis. This is a modified `Rack::Session::Redis` store, updated for Redis 4.6 and 5.0 (`SET` with `ex:` instead of the old `setex` helper).
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/rack_session_redis`. To experiment with that code, run `bin/console` for an interactive prompt.
-
-TODO: Delete this and the text above, and describe your gem
+Maintained lightly for historical links. Current portfolio: [kennethteh90.github.io](https://kennethteh90.github.io).
 
 ## Installation
 
-Install the gem and add to the application's Gemfile by executing:
+```ruby
+gem 'rack_session_redis'
+```
 
-    $ bundle add rack_session_redis
-
-If bundler is not being used to manage dependencies, install the gem by executing:
-
-    $ gem install rack_session_redis
+```bash
+bundle install
+```
 
 ## Usage
 
-TODO: Write usage instructions here
+```ruby
+use Rack::Session::Redis,
+    redis_server: 'redis://127.0.0.1:6379/0/rack:session'
+```
+
+The Redis URL path selects the database and key prefix: `/0/rack:session` uses database 0 and prefixes keys with `rack:session`. Sessions expire after one day by default.
+
+The middleware stores both the private and public session ids, matching Rack's session id interface, and falls back to the public id when reading an older session.
 
 ## Development
 
-After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
-
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
-
-## Contributing
-
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/rack_session_redis.
+```bash
+bin/setup
+bundle exec rake spec
+```
 
 ## License
 
-The gem is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
+[MIT](LICENSE.txt)
